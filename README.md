@@ -6,8 +6,9 @@ The only GPU memory stressor and integrity tester you will ever need.
 (Unfortunately, it currently works only for NVIDIA/CUDA, no AMD support.)
 
 It is just a Python/PyTorch script;
-You only need to create a virtual environment, install a CUDA-enabled build of PyTorch in it, and run the script.
-For newbies' ease, I provide you with two .bat scripts (`Create_Environment.bat` and `Run_VRAM_Stressor.bat`) that: a) create the virtual environment, and b) run the script.
+You only need to create a virtual environment, install a CUDA-enabled build of PyTorch in it and run the script.
+For newbies' ease, I provide you with two .bat scripts (`Create_Environment.bat` and `Run_VRAM_Stressor.bat`) that: a) create the virtual environment and b) run the script.
+
 (It is not guaranteed that the automated scripts will work for all PCs - I trust Linux users to create the environment and run it properly on their own.)
 
 It is intentionally super light on the CPU and the GPU cores, targeting maximum stress on the memory controller and chips.
@@ -64,6 +65,6 @@ When a bit-flip or NaN/Inf is detected output:
 
 Leaving a small portion of GPU memory free to avoid unintended fallback to system RAM (since background OS processes can still consume VRAM even when the system appears idle), the script occupies the remaining available VRAM with two large `float32` tensors.
 It fills the memory with high-frequency alternating bit patterns (`0x3FAAAAAA` and `0xBF555555`, featuring complementary `0101…` / `1010…` mantissas across consecutive 32-bit floats) to maximize switching noise and potential crosstalk on the memory bus.
-Using these values, it performs lightweight, exact `float32` ping-pong operations (`×2.0` from tensor A to B, and `×0.5` from B back to A), which only increment and decrement the IEEE-754 exponent by 1—leaving the mantissa untouched with zero rounding error.
+Using these values, it performs lightweight, exact `float32` ping-pong operations (`×2.0` from tensor A to B and `×0.5` from B back to A), which only increment and decrement the IEEE-754 exponent by one, leaving the mantissa untouched with zero rounding error.
 This keeps the workload strictly memory-bandwidth-bound: the GPU cores spend minimal time computing, while the entire allocated VRAM is continuously streamed back and forth across the memory bus.
 At the end of each batch of iterations (each console update), the full tensor is checked against the original reference pattern (reusing the second tensor as a scratchpad to avoid extra VRAM allocation), catching any `NaN`, `Inf`, or single-bit flip introduced in either tensor during the ping-pong transfers.
