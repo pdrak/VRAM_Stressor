@@ -7,6 +7,8 @@ import ctypes
 import struct
 import sys
 import time
+import warnings
+warnings.filterwarnings("ignore", message="Failed to initialize NumPy")
 import torch
 
 # --- Settings / Constants ---
@@ -196,4 +198,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-```[cite: 2]

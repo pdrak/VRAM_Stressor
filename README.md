@@ -1,14 +1,14 @@
 # VRAM Stressor
 
-You don't need fancy tools!
+### You don't need fancy tools!
 
 The only GPU memory stressor and integrity tester you will ever need.
 (Unfortunately, it currently works only for NVIDIA/CUDA, no AMD support.)
 
 It is just a Python/PyTorch script;
 You only need to create a virtual environment, install a CUDA-enabled build of PyTorch in it, and run the script.
-For newbies' ease, I provide you with two `.bat` scripts (`Create_Environment.bat` and `Run_VRAM_Stressor.bat`) that: a) create the virtual environment, and b) run the script.
-(It is not guaranteed that the automated scripts will work for all PCs - I trust Linux users to create the environment and run it properly on their own :) )
+For newbies' ease, I provide you with two .bat scripts (`Create_Environment.bat` and `Run_VRAM_Stressor.bat`) that: a) create the virtual environment, and b) run the script.
+(It is not guaranteed that the automated scripts will work for all PCs - I trust Linux users to create the environment and run it properly on their own.)
 
 It is intentionally super light on the CPU and the GPU cores, targeting maximum stress on the memory controller and chips.
 It is advisable to run it concurrently with a GPU core stressor like FurMark (and if the GPU shares tight space, or even more so, a heatsink with the CPU, also with a CPU stressor like IBT), so that residual heat, electrical noise, potential voltage micro-fluctuations and interference place their maximum effects on the poor chips.
@@ -35,9 +35,7 @@ python vram_stretch_test.py --minutes 5
 python vram_stretch_test.py --no-blocking-sync
 ```
 
-### Sample Output
-
-Normal run (stopped with `Ctrl+C`):
+Normal run output (stopped with `Ctrl+C`):
 
 ```text
 *** VRAM Stressor 1.0 by Petros Drakoulis, petros.drakoulis@gmail.com ***
@@ -53,7 +51,7 @@ Completed (142 passes in 01:42).
   -> Max: 314.2 GB/s | Min: 308.5 GB/s
 ```
 
-When a bit-flip or NaN/Inf is detected:
+When a bit-flip or NaN/Inf is detected output:
 
 ```text
 [CRASH / VRAM ERROR at pass #00038 (00:27)]
@@ -62,7 +60,7 @@ When a bit-flip or NaN/Inf is detected:
   -> Last: 309.1 GB/s | Avg: 313.4 GB/s | Max: 315.0 GB/s
 ```
 
-## Some deeper info on its workings
+## Deeper info on its workings
 
 Leaving a small portion of GPU memory free to avoid unintended fallback to system RAM (since background OS processes can still consume VRAM even when the system appears idle), the script occupies the remaining available VRAM with two large `float32` tensors.
 It fills the memory with high-frequency alternating bit patterns (`0x3FAAAAAA` and `0xBF555555`, featuring complementary `0101…` / `1010…` mantissas across consecutive 32-bit floats) to maximize switching noise and potential crosstalk on the memory bus.
