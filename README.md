@@ -7,9 +7,9 @@ The only GPU memory stressor and integrity tester you will ever need.
 
 It is just a Python/PyTorch script;
 You only need to create a virtual environment, install a CUDA-enabled build of PyTorch in it and run the script.
-For newbies' ease, I provide you with two .bat scripts (`Create_Environment.bat` and `Run_VRAM_Stressor.bat`) that: a) create the virtual environment and b) run the script.
 
-(It is not guaranteed that the automated scripts will work for all PCs - I trust Linux users to create the environment and run it properly on their own.)
+For newbies' ease, I provide you with two .bat scripts 1) `Create_Environment.bat` and 2) `Run_VRAM_Stressor.bat` that create the virtual environment and run the script.
+It is not guaranteed that the automated scripts will work for all PCs - I trust Linux users to create the environment and run it properly on their own.
 
 It is intentionally super light on the CPU and the GPU cores, targeting maximum stress on the memory controller and chips.
 It is advisable to run it concurrently with a GPU core stressor like FurMark (and if the GPU shares tight space, or even more so, a heatsink with the CPU, also with a CPU stressor like IBT), so that residual heat, electrical noise, potential voltage micro-fluctuations and interference place their maximum effects on the poor chips.
