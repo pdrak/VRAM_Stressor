@@ -73,4 +73,6 @@ Using these values, it performs lightweight, exact `float32` ping-pong operation
 This keeps the workload strictly memory-bandwidth-bound: the GPU cores spend minimal time computing, while the entire allocated VRAM is continuously streamed back and forth across the memory bus.
 At the end of each batch of iterations (each console update), the full tensor is checked against the original reference pattern (reusing the second tensor as a scratchpad to avoid extra VRAM allocation), catching any `NaN`, `Inf`, or single-bit flip introduced in either tensor during the ping-pong transfers.
 
+![VRAM Stressor](assets/banner3.jpeg)
+
 ![VRAM Stressor](assets/banner2.jpeg)
