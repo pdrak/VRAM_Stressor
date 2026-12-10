@@ -1,6 +1,6 @@
 # VRAM Stressor
 
-![VRAM Stressor](assets/banner.jpg)
+![VRAM Stressor](assets/banner1.jpg)
 
 ### You don't need fancy tools!
 
