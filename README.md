@@ -1,5 +1,7 @@
 # VRAM Stressor
 
+![VRAM Stressor](assets/banner.jpg)
+
 ### You don't need fancy tools!
 
 The only GPU memory stressor and integrity tester you will ever need.
