@@ -9,14 +9,14 @@ It is just a Python/PyTorch script;
 You only need to create a virtual environment, install a CUDA-enabled build of PyTorch in it and run the script.
 
 For newbies' ease, I provide you with two .bat scripts 1) `Create_Environment.bat` and 2) `Run_VRAM_Stressor.bat` that create the virtual environment and run the script.
-It is not guaranteed that the automated scripts will work for all PCs - I trust Linux users to create the environment and run it properly on their own.
+It is not guaranteed that the automated scripts will work for all PCs. On Linux side, I trust users to create the environment and run it properly on their own :)
 
-It is intentionally super light on the CPU and the GPU cores, targeting maximum stress on the memory controller and chips.
-It is advisable to run it concurrently with a GPU core stressor like FurMark (and if the GPU shares tight space, or even more so, a heatsink with the CPU, also with a CPU stressor like IBT), so that residual heat, electrical noise, potential voltage micro-fluctuations and interference place their maximum effects on the poor chips.
+It is intentionally super light on the CPU and GPU cores, targeting maximum stress on the memory controller and chips.
+It is advisable to run it concurrently with a GPU core stressor like FurMark (and if the GPU shares tight space, or even more so, a heatsink with the CPU, also with a CPU stressor like IBT), so that residual heat, potential voltage micro-fluctuations and electrical interference place their maximum effects on the "poor" chips.
 For example, on my RTX 3060 laptop, running the tool alone allows for error-free, multi-hour, 8010 MHz VRAM operation, while adding the effects of intense CPU and GPU cores stressing, drops the error-free frequency to "only" 7970 MHz.
 
 The way I use it is by running the script in the background and using Afterburner to slide up the memory offset, applying newly increasing frequencies of 50 MHz every 10 seconds.
-When the tool throws an exception (either a traceable bit-error or a CUDA segmentation fault), slide the memory back to the previous 50 MHz step and either leave it there, or play with 10 MHz steps past that for more accuracy.
+When the tool throws an exception (either a traceable bit-error or a generic CUDA segmentation fault), slide the memory back to the previous 50 MHz step and either leave it there, or play with 10 MHz steps past that for more accuracy.
 
 Note that practically all GTX 10xx series and afterwards (GDDR5+) GPUs run hardware-level memory error detection and replay (EDC/EDR).
 This has the implication that increasing the memory frequency does not always translate to increased throughput due to implicit error-correction retries.
