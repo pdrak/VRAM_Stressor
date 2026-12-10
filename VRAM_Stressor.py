@@ -143,7 +143,7 @@ def main():
                 trimmed_avg = (bw_sum - max_bw - min_bw) / (pass_num - 2)
                 avg_str = f"{trimmed_avg:6.1f} GB/s"
             else:
-                avg_str = "   ---     "
+                avg_str = "   ----   "
 
             drop_pct = ((max_bw - bw_gbs) / max_bw) * 100.0 if max_bw > 0 else 0.0
             elapsed_total = time.perf_counter() - test_start
