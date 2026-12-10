@@ -70,3 +70,5 @@ It fills the memory with high-frequency alternating bit patterns (`0x3FAAAAAA` a
 Using these values, it performs lightweight, exact `float32` ping-pong operations (`×2.0` from tensor A to B and `×0.5` from B back to A), which only increment and decrement the IEEE-754 exponent by one, leaving the mantissa untouched with zero rounding error.
 This keeps the workload strictly memory-bandwidth-bound: the GPU cores spend minimal time computing, while the entire allocated VRAM is continuously streamed back and forth across the memory bus.
 At the end of each batch of iterations (each console update), the full tensor is checked against the original reference pattern (reusing the second tensor as a scratchpad to avoid extra VRAM allocation), catching any `NaN`, `Inf`, or single-bit flip introduced in either tensor during the ping-pong transfers.
+
+![VRAM Stressor](assets/banner2.jpeg)
