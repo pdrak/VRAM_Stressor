@@ -13,7 +13,7 @@ import torch
 
 # --- Settings / Constants ---
 RESERVE_MB = 200              # VRAM left free to avoid Sysmem Fallback
-ITERS_PER_UPDATE = 20         # Number of iterations per console update (and averaging window)
+ITERS_PER_UPDATE = 19         # Number of iterations per console update (and averaging window)
 DEFAULT_BLOCKING_SYNC = True  # Default for CUDA Blocking Sync (low CPU usage/temperature)
 DEFAULT_MINUTES = -1.0        # -1 = infinite loop
 
