@@ -15,48 +15,85 @@ if errorlevel 1 (
     exit /b 1
 )
 
-:: Allow manual CUDA wheel override via first argument (e.g.: setup_env.bat cu134)
-set "CUDA_TAG=%~1"
-if not "%CUDA_TAG%"=="" (
-    echo Using manual CUDA wheel override: %CUDA_TAG%
-    goto :setup_venv
-)
-
-:: Auto-detect GPU 0 compute capability via nvidia-smi (matches cuda:0 in VRAM_Stressor.py)
+:: Query GPU 0 compute capability and driver version in one nvidia-smi call
 where nvidia-smi >nul 2>&1
-if errorlevel 1 (
-    echo [WARN] nvidia-smi not found in PATH. Defaulting to cu132.
-    set "CUDA_TAG=cu132"
-    goto :setup_venv
+if not errorlevel 1 (
+    for /f "usebackq tokens=1,2 delims=," %%a in (`nvidia-smi -i 0 --query-gpu^=compute_cap^,driver_version --format^=csv^,noheader 2^>nul`) do (
+        set "CC_RAW=%%a"
+        set "DRV_RAW=%%b"
+    )
 )
 
-for /f "usebackq tokens=1,2 delims=. " %%a in (`nvidia-smi -i 0 --query-gpu^=compute_cap --format^=csv^,noheader 2^>nul`) do (
-    set "CC_MAJOR=%%a"
-    set "CC_MINOR=%%b"
+if defined CC_RAW (
+    for /f "tokens=1,2 delims=. " %%a in ("%CC_RAW%") do (
+        set "CC_MAJOR=%%a"
+        set "CC_MINOR=%%b"
+    )
+)
+if defined DRV_RAW (
+    for /f "tokens=* delims= " %%a in ("%DRV_RAW%") do set "DRV_FULL=%%a"
+)
+if defined DRV_FULL (
+    for /f "tokens=1 delims=." %%a in ("%DRV_FULL%") do set "DRV_MAJOR=%%a"
 )
 
-:: Validate that detected values are numeric (guards against nvidia-smi stdout errors)
+:: Validate that detected values are numeric
 if defined CC_MAJOR (
     echo %CC_MAJOR%| findstr /r "^[0-9][0-9]*$" >nul || set "CC_MAJOR="
 )
 if defined CC_MINOR (
     echo %CC_MINOR%| findstr /r "^[0-9][0-9]*$" >nul || set "CC_MINOR="
 )
+if defined DRV_MAJOR (
+    echo %DRV_MAJOR%| findstr /r "^[0-9][0-9]*$" >nul || set "DRV_MAJOR="
+)
+
+:: Allow manual CUDA wheel override via first argument (e.g.: setup_env.bat cu134)
+set "CUDA_TAG=%~1"
+if not "%CUDA_TAG%"=="" (
+    echo Using manual CUDA wheel override: %CUDA_TAG%
+    goto :check_driver
+)
 
 if not defined CC_MAJOR (
     echo [WARN] Could not detect GPU compute capability. Defaulting to cu132.
     set "CUDA_TAG=cu132"
-    goto :setup_venv
+    goto :check_driver
 )
 if not defined CC_MINOR set "CC_MINOR=0"
 
-:: Legacy GPUs (CC < 7.5: Maxwell/Pascal/Volta, e.g. GTX 10xx) -> cu126
-:: Modern GPUs (CC >= 7.5: Turing through Blackwell+, RTX 20xx-50xx+) -> cu132
+:: GTX 10xx through RTX 40xx (CC < 10.0) -> cu126 (widest driver compatibility)
+:: RTX 50xx+ / Blackwell and newer (CC >= 10.0) -> cu132
 set "CUDA_TAG=cu132"
-if %CC_MAJOR% LSS 7 set "CUDA_TAG=cu126"
-if %CC_MAJOR% EQU 7 if %CC_MINOR% LSS 5 set "CUDA_TAG=cu126"
+if %CC_MAJOR% LSS 10 set "CUDA_TAG=cu126"
 
-echo Detected GPU 0 Compute Capability: %CC_MAJOR%.%CC_MINOR% --^> selecting PyTorch %CUDA_TAG%
+echo Detected GPU 0: CC %CC_MAJOR%.%CC_MINOR% ^| Driver %DRV_FULL% --^> selecting PyTorch %CUDA_TAG%
+
+:check_driver
+if not defined DRV_MAJOR goto :setup_venv
+
+:: Check minimum driver version for the selected wheel
+if /i "%CUDA_TAG:~0,4%"=="cu13" (
+    if %DRV_MAJOR% LSS 580 (
+        echo.
+        echo [WARNING] NVIDIA Driver %DRV_FULL% is too old for %CUDA_TAG%!
+        echo           CUDA 13.x requires driver 580+ ^(595+ recommended for native cu132^).
+        echo           Update your NVIDIA driver or press Ctrl+C to cancel.
+        echo.
+        pause
+    ) else if %DRV_MAJOR% LSS 595 (
+        echo [INFO] Driver %DRV_FULL% works with %CUDA_TAG% via minor-version compatibility ^(595+ recommended^).
+    )
+) else if /i "%CUDA_TAG:~0,4%"=="cu12" (
+    if %DRV_MAJOR% LSS 525 (
+        echo.
+        echo [WARNING] NVIDIA Driver %DRV_FULL% is too old for %CUDA_TAG%!
+        echo           CUDA 12.x requires driver 525+.
+        echo           Update your NVIDIA driver or press Ctrl+C to cancel.
+        echo.
+        pause
+    )
+)
 
 :setup_venv
 :: Create the virtual environment if it does not already exist

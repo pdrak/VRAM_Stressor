@@ -1,5 +1,5 @@
 AUTHOR = "Petros Drakoulis, petros.drakoulis@gmail.com"
-VERSION = "1.0"
+VERSION = "1.1"
 print("*** VRAM Stressor " + VERSION + " by " + AUTHOR + " ***\n")
 
 import argparse
