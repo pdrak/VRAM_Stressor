@@ -23,7 +23,10 @@ When the tool throws an exception (either a traceable bit-error or a generic CUD
 Note that practically all GTX 10xx series and afterwards (GDDR5+) GPUs run hardware-level memory error detection and replay (EDC/EDR).
 This has the implication that increasing the memory frequency does not always translate to increased throughput due to implicit error-correction retries.
 So, there is a good possibility that maximum memory performance lies slightly beneath the frequency that results in visible errors.
-**THIS, EXACTLY, IS THE POWER OF THIS TOOL.** By following the current throughput readings, you can trace the frequency turning point where pushing for more does not increase real performance.
+
+**<p style="text-align:center;">THIS, EXACTLY, IS THE POWER OF THIS TOOL.</p>**
+
+By following the current throughput readings, you can trace the frequency turning point where pushing for more does not increase real performance.
 
 ## Usage
 
@@ -34,7 +37,7 @@ python vram_stretch_test.py
 # Run for a fixed duration (e.g., 5 minutes).
 python vram_stretch_test.py --minutes 5
 
-# Disable CUDA Blocking Sync (fallback to spin-wait to additionally burn one CPU core without the need for a CPU stressor).
+# Disable CUDA Blocking Sync (additionally burn one CPU core without the need for a CPU stressor).
 python vram_stretch_test.py --no-blocking-sync
 ```
 
