@@ -11,7 +11,7 @@ It is just a Python/PyTorch script;
 You only need to create a virtual environment, install a CUDA-enabled build of PyTorch in it and run the script.
 
 For newbies' ease, I provide you with two .bat scripts 1) `Create_Environment.bat` and 2) `Run_VRAM_Stressor.bat` that create the virtual environment and run the script.
-It is not guaranteed that the automated scripts will work for all PCs. On Linux side, I trust users to create the environment and run it properly on their own :)
+It is not guaranteed that the automated scripts will work for all PCs. On the Linux side, I trust users to create the environment and run it properly on their own :)
 
 It is intentionally super light on the CPU and GPU cores, targeting maximum stress on the memory controller and chips.
 It is advisable to run it concurrently with a GPU core stressor like FurMark (and if the GPU shares tight space, or even more so, a heatsink with the CPU, also with a CPU stressor like IBT), so that residual heat, potential voltage micro-fluctuations and electrical interference place their maximum effects on the "poor" chips.
@@ -24,9 +24,9 @@ Note that practically all GTX 10xx series and afterwards (GDDR5+) GPUs run hardw
 This has the implication that increasing the memory frequency does not always translate to increased throughput due to implicit error-correction retries.
 So, there is a good possibility that maximum memory performance lies slightly beneath the frequency that results in visible errors.
 
-**<p style="text-align:center;">THIS, EXACTLY, IS THE POWER OF THIS TOOL.</p>**
+<p align="center"><strong>THIS, EXACTLY, IS THE POWER OF THIS TOOL.</strong></p>
 
-By following the current throughput readings, you can trace the frequency turning point where pushing for more does not increase real performance.
+By following the current throughput readings, you can trace the frequency turning point where pushing for more does not increase real performance. Try it!
 
 ## Usage
 
