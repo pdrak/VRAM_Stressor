@@ -5,7 +5,7 @@
 ### You don't need fancy tools!
 
 The only GPU memory stressor and integrity tester you will ever need.
-(Unfortunately, it currently works only for NVIDIA/CUDA, no AMD support.)
+(Unfortunately, it currently works only for NVIDIA/CUDA, no AMD support. Tested from GTX 10xx to RTX 50xx series.)
 
 It is just a Python/PyTorch script;
 You only need to create a virtual environment, install a CUDA-enabled build of PyTorch in it and run the script.
