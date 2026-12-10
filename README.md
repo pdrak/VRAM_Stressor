@@ -24,7 +24,7 @@ Note that practically all GTX 10xx series and afterwards (GDDR5+) GPUs run hardw
 This has the implication that increasing the memory frequency does not always translate to increased throughput due to implicit error-correction retries.
 So, there is a good possibility that maximum memory performance lies slightly beneath the frequency that results in visible errors.
 
-<p align="center"><strong>THIS, EXACTLY, IS THE POWER OF THIS TOOL.</strong></p>
+<p align="center"><strong>THIS, EXACTLY, IS THE POWER OF THIS TOOL</strong></p>
 
 By following the current throughput readings, you can trace the frequency turning point where pushing for more does not increase real performance. Try it!
 
